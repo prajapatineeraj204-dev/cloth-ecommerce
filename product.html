@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Nithaliram Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail {
+            padding: 60px 0;
+        }
+        
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .thumbnail-grid {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        
+        .thumbnail.active,
+        .thumbnail:hover {
+            opacity: 1;
+        }
+        
+        .product-info h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        
+        .rating {
+            margin-bottom: 20px;
+            color: #ffc107;
+        }
+        
+        .description {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .size-selector {
+            margin: 20px 0;
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .size-btn {
+            width: 50px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .size-btn.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        
+        .quantity-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 20px;
+            margin: 20px 0;
+        }
+        
+        .quantity-selector button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            width: 30px;
+        }
+        
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        
+        .reviews-section {
+            margin-top: 60px;
+        }
+        
+        .review-card {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="trust-badge"><i class="fas fa-truck"></i> Free Shipping on Orders ₹1999+</div>
+                <div class="offers"><i class="fas fa-tag"></i> Use Code: NITHALI20 | Get 20% Off</div>
+                <div class="support"><i class="fas fa-headset"></i> 24/7 Support</div>
+            </div>
+        </div>
+    </div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo"><h1>NITHALIRAM</h1><span>FASHION</span></div>
+                <div class="search-bar"><input type="text" placeholder="Search for products..."><button><i class="fas fa-search"></i></button></div>
+                <div class="header-actions">
+                    <div class="action-item" id="userBtn"><i class="fas fa-user"></i><span>Account</span></div>
+                    <div class="action-item" id="wishlistBtn"><i class="fas fa-heart"></i><span>Wishlist</span><span class="badge" id="wishlistCount">0</span></div>
+                    <div class="action-item" id="cartBtn"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="badge" id="cartCount">0</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-grid" id="productDetail"></div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>NITHALIRAM</h3><p>Premium fashion brand.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+                <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+                <div class="footer-col"><h4>Contact</h4><ul class="contact-info"><li><i class="fas fa-phone"></i> +91 98765 43210</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Nithaliram Fashion.</p></div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        const productId = localStorage.getItem('selectedProductId');
+        const product = products.find(p => p.id == productId);
+        
+        let selectedSize = null;
+        let quantity = 1;
+        
+        function loadProduct() {
+            if (!product) {
+                window.location.href = 'shop.html';
+                return;
+            }
+            
+            const images = [product.image, product.image.replace('w=400', 'w=600'), product.image];
+            
+            const html = `
+                <div class="product-gallery">
+                    <img src="${product.image}" alt="${product.name}" class="main-image" id="mainImage">
+                    <div class="thumbnail-grid" id="thumbnails">
+                        ${images.map((img, i) => `<img src="${img}" class="thumbnail ${i === 0 ? 'active' : ''}" onclick="changeImage('${img}', this)">`).join('')}
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1>${product.name}</h1>
+                    <div class="product-price">
+                        ₹${product.price}
+                        <span class="original-price">₹${product.originalPrice}</span>
+                    </div>
+                    <div class="rating">
+                        ${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 ? '½' : ''} (${product.rating} reviews)
+                    </div>
+                    <div class="description">
+                        <p>${product.name} from Nithaliram Fashion - Premium quality fabric with excellent finish. Perfect for any occasion.</p>
+                        <p>Material: Premium Cotton/Silk blend</p>
+                        <p>Care: Dry clean only</p>
+                    </div>
+                    <div class="size-selector">
+                        <strong>Select Size:</strong>
+                        <div class="size-options" id="sizeOptions">
+                            ${product.sizes.map(size => `<button class="size-btn" onclick="selectSize('${size}', this)">${size}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <button onclick="updateQuantity(-1)">-</button>
+                        <span id="quantity">1</span>
+                        <button onclick="updateQuantity(1)">+</button>
+                    </div>
+                    <button class="btn btn-primary add-to-cart-btn" onclick="addToCartDetail()">Add to Cart</button>
+                </div>
+            `;
+            
+            document.getElementById('productDetail').innerHTML = html;
+        }
+        
+        function changeImage(src, element) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        function selectSize(size, element) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+        
+        function updateQuantity(change) {
+            const newQty = quantity + change;
+            if (newQty >= 1 && newQty <= product.stock) {
+                quantity = newQty;
+                document.getElementById('quantity').textContent = quantity;
+            } else if (newQty > product.stock) {
+                showToast(`Only ${product.stock} items available`);
+            }
+        }
+        
+        function addToCartDetail() {
+            if (!selectedSize && product.sizes[0] !== 'Free') {
+                showToast('Please select a size');
+                return;
+            }
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity: quantity, selectedSize: selectedSize });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast('Added to cart!');
+            animateCartIcon();
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+        
+        loadProduct();
+    </script>
+</body>
+</html>

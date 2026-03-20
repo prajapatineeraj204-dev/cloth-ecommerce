@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Nithaliram Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .shop-container {
+            display: flex;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .filters-sidebar {
+            width: 280px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .filter-section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+        
+        .filter-section h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .price-range {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .price-range input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+        }
+        
+        .shop-products {
+            flex: 1;
+        }
+        
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .sort-select {
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .shop-container {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="trust-badge"><i class="fas fa-truck"></i> Free Shipping on Orders ₹1999+</div>
+                <div class="offers"><i class="fas fa-tag"></i> Use Code: NITHALI20 | Get 20% Off</div>
+                <div class="support"><i class="fas fa-headset"></i> 24/7 Support</div>
+            </div>
+        </div>
+    </div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo"><h1>NITHALIRAM</h1><span>FASHION</span></div>
+                <div class="search-bar"><input type="text" placeholder="Search for products..."><button><i class="fas fa-search"></i></button></div>
+                <div class="header-actions">
+                    <div class="action-item" id="userBtn"><i class="fas fa-user"></i><span>Account</span></div>
+                    <div class="action-item" id="wishlistBtn"><i class="fas fa-heart"></i><span>Wishlist</span><span class="badge" id="wishlistCount">0</span></div>
+                    <div class="action-item" id="cartBtn"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="badge" id="cartCount">0</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="nav-menu">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html" class="active">MEN</a></li>
+                <li><a href="shop.html?category=women">WOMEN</a></li>
+                <li><a href="shop.html?category=kids">KIDS</a></li>
+                <li><a href="about.html">ABOUT US</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="shop-container">
+            <aside class="filters-sidebar">
+                <h3>Filters</h3>
+                <div class="filter-section">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="number" id="minPrice" placeholder="Min" value="0">
+                        <input type="number" id="maxPrice" placeholder="Max" value="20000">
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>Category</h4>
+                    <div class="filter-options">
+                        <label><input type="checkbox" value="men"> Men</label>
+                        <label><input type="checkbox" value="women"> Women</label>
+                        <label><input type="checkbox" value="kids"> Kids</label>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>Size</h4>
+                    <div class="filter-options">
+                        <label><input type="checkbox" value="S"> S</label>
+                        <label><input type="checkbox" value="M"> M</label>
+                        <label><input type="checkbox" value="L"> L</label>
+                        <label><input type="checkbox" value="XL"> XL</label>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="applyFilters()" style="width:100%">Apply Filters</button>
+            </aside>
+            
+            <div class="shop-products">
+                <div class="shop-header">
+                    <h2>All Products</h2>
+                    <select class="sort-select" onchange="sortProducts(this.value)">
+                        <option value="default">Sort by: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>NITHALIRAM</h3><p>Premium fashion brand offering the finest quality clothing.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+                <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="#">Returns Policy</a></li></ul></div>
+                <div class="footer-col"><h4>Contact Info</h4><ul class="contact-info"><li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Mumbai</li><li><i class="fas fa-phone"></i> +91 98765 43210</li><li><i class="fas fa-envelope"></i> support@nithaliram.com</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Nithaliram Fashion. All rights reserved.</p><div class="payment-methods"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-google-pay"></i></div></div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        let currentProducts = [...products];
+        
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = currentProducts.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-actions">
+                            <button class="btn-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                            <button class="btn-wishlist" onclick="event.stopPropagation(); addToWishlist(${product.id})">❤️</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">₹${product.price}<span class="product-original-price">₹${product.originalPrice}</span></div>
+                        <div class="product-rating">${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 ? '½' : ''} (${product.rating})</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function applyFilters() {
+            const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseInt(document.getElementById('maxPrice').value) || Infinity;
+            const selectedCategories = Array.from(document.querySelectorAll('.filter-section:first-of-type .filter-options input:checked')).map(cb => cb.value);
+            const selectedSizes = Array.from(document.querySelectorAll('.filter-section:last-of-type .filter-options input:checked')).map(cb => cb.value);
+            
+            currentProducts = products.filter(product => {
+                if (product.price < minPrice || product.price > maxPrice) return false;
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) return false;
+                if (selectedSizes.length > 0 && !product.sizes.some(size => selectedSizes.includes(size))) return false;
+                return true;
+            });
+            
+            displayProducts();
+        }
+        
+        function sortProducts(value) {
+            if (value === 'price-asc') {
+                currentProducts.sort((a, b) => a.price - b.price);
+            } else if (value === 'price-desc') {
+                currentProducts.sort((a, b) => b.price - a.price);
+            } else if (value === 'rating') {
+                currentProducts.sort((a, b) => b.rating - a.rating);
+            } else {
+                currentProducts = [...products];
+                applyFilters();
+                return;
+            }
+            displayProducts();
+        }
+        
+        function viewProduct(id) {
+            localStorage.setItem('selectedProductId', id);
+            window.location.href = 'product.html';
+        }
+        
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        if (category) {
+            setTimeout(() => {
+                document.querySelector(`.filter-options input[value="${category}"]`).checked = true;
+                applyFilters();
+            }, 100);
+        }
+        
+        displayProducts();
+    </script>
+</body>
+</html>
